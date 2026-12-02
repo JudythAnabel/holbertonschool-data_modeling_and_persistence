@@ -1,0 +1,32 @@
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : places
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : "appears in"
+    CATEGORIES ||--o{ PRODUCTS : groups
+
+    CUSTOMERS {
+        int id PK
+        string name
+        string email UK
+    }
+    ORDERS {
+        int id PK
+        string order_date
+        int customer_id FK
+    }
+    ORDER_ITEMS {
+        int order_id PK, FK
+        string product_code PK, FK
+        int quantity
+        float unit_price_paid
+    }
+    PRODUCTS {
+        string code PK
+        string name
+        int category_id FK
+        float list_price
+    }
+    CATEGORIES {
+        int id PK
+        string name UK
+    }
