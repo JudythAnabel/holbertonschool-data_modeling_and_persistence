@@ -1,0 +1,15 @@
+erDiagram
+    DEPARTMENTS ||--o{ EMPLOYEES : employs
+
+    DEPARTMENTS {
+        int id PK
+        string name UK
+        string location
+        string manager_email
+    }
+    EMPLOYEES {
+        int id PK
+        string name
+        string email UK
+        int department_id FK
+    }
