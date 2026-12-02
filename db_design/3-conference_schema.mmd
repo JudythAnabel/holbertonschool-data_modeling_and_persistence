@@ -1,0 +1,32 @@
+erDiagram
+    COMPANIES |o--o{ ATTENDEES : employs
+    ATTENDEES ||--o{ REGISTRATIONS : makes
+    SESSIONS ||--o{ REGISTRATIONS : receives
+    SPEAKERS ||--o{ SESSIONS : presents
+
+    COMPANIES {
+        int id PK
+        string name UK
+    }
+    ATTENDEES {
+        int id PK
+        string name
+        string email UK
+        int company_id FK
+    }
+    REGISTRATIONS {
+        int attendee_id PK, FK
+        string session_id PK, FK
+    }
+    SESSIONS {
+        string id PK
+        string title
+        string track
+        string room
+        int speaker_id FK
+    }
+    SPEAKERS {
+        int id PK
+        string name
+        string email UK
+    }
